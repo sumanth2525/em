@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Data Storing Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Navigation -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="nav-buttons">
+                    <button class="nav-btn active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </button>
+                    <button class="nav-btn" data-page="search">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                    <button class="nav-btn" data-page="history">
+                        <i class="fas fa-history"></i>
+                        History
+                    </button>
+                    <button class="nav-btn" data-page="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-group">
+                    <label for="entityId">Enter Entity ID</label>
+                    <input type="text" id="entityId" placeholder="Enter Entity ID...">
+                    <button class="btn btn-primary search-btn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Results Section (Hidden by default) -->
+        <section class="profile-results" id="profileResults" style="display: none;">
+            <div class="results-header">
+                <h2>Profile Results</h2>
+                <button class="btn btn-secondary add-profile-btn">
+                    <i class="fas fa-plus"></i>
+                    Add New Profile
+                </button>
+            </div>
+            
+            <div class="results-content">
+                <!-- Left Panel - Profile List -->
+                <aside class="profile-panel">
+                    <h2 class="panel-title">Profile</h2>
+                    <div class="profile-list">
+                        <div class="profile-item active">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h4>John Doe</h4>
+                                <p>ID: ENT001</p>
+                            </div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h4>Jane Smith</h4>
+                                <p>ID: ENT002</p>
+                            </div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h4>Mike Johnson</h4>
+                                <p>ID: ENT003</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Panel - Main Form -->
+                <section class="main-form">
+                    <form id="profileForm">
+                        <!-- Basic Details Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('basicDetails')">
+                                <h3>Basic Details</h3>
+                                <i class="fas fa-chevron-down" id="basicDetailsIcon"></i>
+                            </div>
+                            <div class="card-content" id="basicDetails">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="alias">Alias</label>
+                                    <input type="text" id="alias" name="alias">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Relationships Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('relationships')">
+                                <h3>Relationships</h3>
+                                <i class="fas fa-chevron-down" id="relationshipsIcon"></i>
+                            </div>
+                            <div class="card-content" id="relationships">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="relatedEntityId">Related Entity ID</label>
+                                        <select id="relatedEntityId" name="relatedEntityId">
+                                            <option value="">Select Entity ID</option>
+                                            <option value="ENT001">ENT001</option>
+                                            <option value="ENT002">ENT002</option>
+                                            <option value="ENT003">ENT003</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="relationType">Relation Type</label>
+                                        <select id="relationType" name="relationType">
+                                            <option value="">Select Relation Type</option>
+                                            <option value="Father">Father</option>
+                                            <option value="Mother">Mother</option>
+                                            <option value="Friend">Friend</option>
+                                            <option value="Spouse">Spouse</option>
+                                            <option value="Sibling">Sibling</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary add-relationship-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Relationship
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Date of Birth Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('dateOfBirth')">
+                                <h3>Date of Birth</h3>
+                                <i class="fas fa-chevron-down" id="dateOfBirthIcon"></i>
+                            </div>
+                            <div class="card-content" id="dateOfBirth">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="birthDay">Day</label>
+                                        <select id="birthDay" name="birthDay">
+                                            <option value="">Day</option>
+                                            <!-- Days will be populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="birthMonth">Month</label>
+                                        <select id="birthMonth" name="birthMonth">
+                                            <option value="">Month</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="birthYear">Year</label>
+                                        <select id="birthYear" name="birthYear">
+                                            <option value="">Year</option>
+                                            <!-- Years will be populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary add-dob-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add DOB
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Address Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('address')">
+                                <h3>Address</h3>
+                                <i class="fas fa-chevron-down" id="addressIcon"></i>
+                            </div>
+                            <div class="card-content" id="address">
+                                <div class="form-group">
+                                    <label for="phoneNumber">Phone Number</label>
+                                    <input type="tel" id="phoneNumber" name="phoneNumber">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fullAddress">Full Address</label>
+                                    <textarea id="fullAddress" name="fullAddress" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Country Association Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('countryAssociation')">
+                                <h3>Country Association</h3>
+                                <i class="fas fa-chevron-down" id="countryAssociationIcon"></i>
+                            </div>
+                            <div class="card-content" id="countryAssociation">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="country">Country</label>
+                                        <select id="country" name="country">
+                                            <option value="">Select Country</option>
+                                            <option value="India">India</option>
+                                            <option value="USA">USA</option>
+                                            <option value="UK">UK</option>
+                                            <option value="Canada">Canada</option>
+                                            <option value="Australia">Australia</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="associationType">Association Type</label>
+                                        <select id="associationType" name="associationType">
+                                            <option value="">Select Association Type</option>
+                                            <option value="Citizen">Citizen</option>
+                                            <option value="Headquarters">Headquarters</option>
+                                            <option value="Resident">Resident</option>
+                                            <option value="Visitor">Visitor</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary add-country-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Country
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Source Items Section -->
+                        <div class="form-card">
+                            <div class="card-header" onclick="toggleSection('sourceItems')">
+                                <h3>Source Items</h3>
+                                <i class="fas fa-chevron-down" id="sourceItemsIcon"></i>
+                            </div>
+                            <div class="card-content" id="sourceItems">
+                                <div class="form-group">
+                                    <label for="sourceUrl">URL</label>
+                                    <input type="url" id="sourceUrl" name="sourceUrl" placeholder="Enter social or source link">
+                                </div>
+                                <button type="button" class="btn btn-secondary add-source-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Source
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                            <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Submission</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to submit?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelSubmit">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmSubmit">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
